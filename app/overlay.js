@@ -224,10 +224,13 @@ function flushMove() {
   drawPointer(step, pixel, id);
 }
 function movePointer(step, pixel, id) {
-  pendingMove = { step, pixel, id };
-  if (!moveTimer && typeof setTimeout === "function")
+  if (!moveTimer && typeof setTimeout === "function") {
+    drawPointer(step, pixel, id);
     moveTimer = setTimeout(flushMove, 16);
-  else if (!moveTimer) drawPointer(step, pixel, id);
+    return;
+  }
+  pendingMove = { step, pixel, id };
+  if (!moveTimer) drawPointer(step, pixel, id);
 }
 function drawPointer(step, pixel, id) {
   const { x, y } = overlayPoint(step, pixel);
@@ -360,6 +363,11 @@ function clearPointer(id) {
   peaks.delete(id);
 }
 function clearPointers() {
+  if (moveTimer) {
+    clearTimeout(moveTimer);
+    moveTimer = 0;
+  }
+  pendingMove = null;
   for (const id of [...peaks.keys()]) clearPointer(id);
 }
 sky.on("clear", () => {

@@ -224,9 +224,11 @@ function flushMove() {
   drawPointer(step, pixel, id);
 }
 function movePointer(step, pixel, id) {
-  if (!moveTimer && typeof setTimeout === "function") {
+  const existing = peaks.get(id);
+  const detached = existing && existing.el.isConnected === false;
+  if ((!moveTimer || detached) && typeof setTimeout === "function") {
     drawPointer(step, pixel, id);
-    moveTimer = setTimeout(flushMove, 16);
+    if (!moveTimer) moveTimer = setTimeout(flushMove, 16);
     return;
   }
   pendingMove = { step, pixel, id };
@@ -236,6 +238,10 @@ function drawPointer(step, pixel, id) {
   const { x, y } = overlayPoint(step, pixel);
   const at = `translate(${x}px, ${y}px)`;
   let peak = peaks.get(id);
+  if (peak && peak.el.isConnected === false) {
+    peaks.delete(id);
+    peak = null;
+  }
   const resolved = Object.assign({}, profileValues(step), step);
   if (!peak) {
     peak = {

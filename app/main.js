@@ -5174,12 +5174,16 @@ else
     bar.on("close", (event) => {
       // Close to the tray instead of quitting, so Opensky keeps running
       // in the background and the shortcut still brings it back.
-      if (tray) {
+      if (tray && !quitting) {
         event.preventDefault();
         bar.hide();
       }
     });
   });
+let quitting = false;
+app.on("before-quit", () => {
+  quitting = true;
+});
 app.on("will-quit", () => {
   cleanup();
   globalShortcut.unregisterAll();

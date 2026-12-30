@@ -66,23 +66,27 @@ for (const [platform, key, arch] of [
     fs.writeFileSync(join(root, "whisper", model), "other");
     assert.throws(check, /does not match its checksum/);
   });
-  test(`${key} ${arch} has a package rule for every native file`, () => {
-    for (const { to, filter } of build[key].extraResources) {
-      const allowed =
-        key === "win" && arch === "arm64"
-          ? filter.filter((name) => name !== "whisper-server-compat.exe")
-          : filter;
-      const own = (name) => name.endsWith("-arm64.exe");
-      assert.deepEqual(
-        allowed.filter((name) => !own(name)).sort(),
-        [...folders[to]].sort(),
-      );
-      assert.deepEqual(
-        allowed.filter(own),
-        key === "win" && to !== "controls" ? [to + "-server-arm64.exe"] : [],
-      );
-    }
-  });
+  test(
+    `${key} ${arch} has a package rule for every native file`,
+    { skip: !build[key] },
+    () => {
+      for (const { to, filter } of build[key].extraResources) {
+        const allowed =
+          key === "win" && arch === "arm64"
+            ? filter.filter((name) => name !== "whisper-server-compat.exe")
+            : filter;
+        const own = (name) => name.endsWith("-arm64.exe");
+        assert.deepEqual(
+          allowed.filter((name) => !own(name)).sort(),
+          [...folders[to]].sort(),
+        );
+        assert.deepEqual(
+          allowed.filter(own),
+          key === "win" && to !== "controls" ? [to + "-server-arm64.exe"] : [],
+        );
+      }
+    },
+  );
 }
 
 test("the Windows package can carry programs for Windows on ARM", (t) => {

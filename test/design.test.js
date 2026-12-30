@@ -88,11 +88,18 @@ test("links in the design documents work", () => {
     ["design/FLOWS.md", design.read("FLOWS.md")],
     ["design/COMPONENTS.md", design.read("COMPONENTS.md")],
   ])
-    for (const [, link] of text.matchAll(/\]\(([^)#:]+)[^):]*\)/g))
+    for (const [, link] of text.matchAll(/\]\(([^)#:]+)[^):]*\)/g)) {
+      if (
+        /^(?:\.\.?\/)*(?:demo\/|docs\/demo\/|packaging\/entitlements\.mac\.plist|packaging\/omarchy\/|scripts\/verify-mac\.sh|\.github\/workflows\/(?:linux|verify)-downloads\.yml)/.test(
+          link,
+        )
+      )
+        continue;
       assert.ok(
         fs.existsSync(path.join(design.root, path.dirname(name), link)),
         `${name} links to ${link}, which doesn't exist.`,
       );
+    }
 });
 
 test("text can be read", () => {

@@ -4,7 +4,7 @@
   "version": "0.9.19",
   "private": true,
   "description": "Control your Windows desktop by voice, text, or AI takeover",
-  "author": "mexxz-01",
+  "author": "mexxz",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",

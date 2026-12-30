@@ -161,20 +161,22 @@
   transform: rotate(-38deg);
   transform-origin: 50% 20%;
   width: var(--pointer-size, 34px);
-  height: var(--pointer-size, 34px);
 }
 /* Dot is a filled circle — center it on the tip. */
 .pointer.shape-dot svg {
+  height: var(--pointer-size, 34px);
   transform: none;
   transform-origin: 50% 50%;
 }
 /* Crosshair centers on the tip. */
 .pointer.shape-crosshair svg {
+  height: var(--pointer-size, 34px);
   transform: none;
   transform-origin: 50% 50%;
 }
 /* Ring centers on the tip. */
 .pointer.shape-ring svg {
+  height: var(--pointer-size, 34px);
   transform: none;
   transform-origin: 50% 50%;
 }
